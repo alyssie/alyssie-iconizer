@@ -2,7 +2,7 @@
 
 **Design once. Create endlessly.**
 
-A public-source AI-assisted framework for original SVG icon families. Describe a style in ordinary language, approve a named **Design DNA**, and use that same portable profile in later projects to extend the family.
+A free-to-use, source-available AI-assisted framework for original SVG icon families. Describe a style in ordinary language, approve a named **Design DNA**, and use that same portable profile in later projects to extend the family.
 
 Iconizer is a skill and local toolset, not an AI model or hosted image generator. Your AI agent draws the artwork; the CLI verifies technical SVG rules, locks profiles, exports packages and produces previews. No paid API or network call is needed by the local tools.
 
@@ -64,5 +64,21 @@ Every newly generated standalone SVG includes:
 ```
 The signature identifies the generator, is not visible attribution and can be stripped by external pipelines. It does not establish the legal ownership of AI outputs.
 
-## Permissions
-This repository is public source, **not open-source licensed**. No blanket redistribution or other general license has been granted. Contact Alyssie through [alyssie.com](https://alyssie.com) for permission or licensing questions. Individual private icon collections and presets are separate. Public availability is not an assertion of a general right to republish the generator or its examples.
+## Free for everyone
+
+Use Iconizer for personal projects, commercial websites, client services, and original icon packs you sell. No subscription, paid commercial upgrade, or donation is required.
+
+See the [Alyssie Iconizer Free Use License](LICENSE) for the full terms. In short:
+
+- Free to use and privately modify for personal and commercial work.
+- Sell eligible original icons you generate, not the generator itself or repackaged example assets.
+- Share this repository link freely. Separate redistribution of generator files is restricted; GitHub's platform terms still apply.
+- No mandatory public attribution or visible watermark. Separate private and premium presets may have their own terms.
+
+## Support independent development
+
+Iconizer is free to use. If it saves you time or helps you create something wonderful, consider supporting Alyssie's independent work. Donations are entirely optional, and they do not unlock additional rights or features.
+
+Visit **[alyssie.com](https://alyssie.com)** for project updates and support information. A dedicated donation checkout link can be added here when available.
+
+Iconizer is source-available, not OSI-approved open source. Users are responsible for complying with their AI provider's terms and checking rights in inputs and generated outputs.
