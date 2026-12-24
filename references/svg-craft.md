@@ -1,0 +1,7 @@
+# SVG craft and safety
+
+Use genuine vector geometry, valid XML/namespace/viewBox and paths appropriate to the style. Support original shapes, groups, local gradients, clips/masks and approved palette roles; the MVP validator uses a conservative subset, not every feature in SVG. Unsupported effects (filters, text rendering, embedded raster, CSS stylesheets, animation, reusable use/href) are rejected rather than silently removed. Do not use scripts, event handlers, external references, DTDs or foreignObject. Local references must resolve and IDs be unique; prefix IDs in inline multiple instances if the host requires it. Use actual safe SVGs for previews. Do not execute code in presets.
+
+The metadata identifies use of the generator, not ownership. Preserve exact comment and metadata while normalizing; no hidden artwork, tracking, visible branding or customer public attribution requirement. External processors can remove the signature.
+
+Provide accessible labels on meaningful icon-bearing controls and decorative suppression where needed by the host; SVG metadata is not an accessible name. Preview at intended sizes and relevant backgrounds, compare anchors side-by-side, and inspect clipping, optical balance, readability and appearance. Valid XML does not prove visual quality. The conservative optimizer removes insignificant XML whitespace only, preserving geometry and comments. Check the result, and use more aggressive optimization only after separate safety/visual testing.

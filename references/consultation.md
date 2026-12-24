@@ -1,0 +1,7 @@
+# Consultation and creative exploration
+
+Ask natural questions: What are these icons for? What should they feel like? Any theme, background, favorite colors, visual references or subjects? Ask only unanswered choices that change the work; a complete brief needs no interview. Recommend and explain trade-offs using everyday terms. Show small previews rather than a settings form; avoid jargon (line thickness, line endings, drawing area, balance, empty space, shared design settings). Infer technical values and record them in DNA. Never restrict creativity to preset menus.
+
+Suggest a memorable name based on personality, e.g. a playful animal theme might become NekoPop. Name ideas are examples, not defaults. Propose a stable unique kebab-case ID; check existing presets before claiming uniqueness. Show 4–6 diverse representative icons (simple, intricate, asymmetric). For a complete brief, show a recommended concept with alternatives only when useful. Iterate draft until the user approves name and style. Give an understandable recap and save the actual profile plus anchors; a new chat is not required to use the saved package.
+
+Example: “Cute pet icons for the web” → propose gentle rounded forms, recurring ears/tails/paws integrated into recognizable symbols, optional shaped backgrounds and a coherent palette. Show a few subjects; ask whether to make the motif subtler or more expressive. Do not impose a stroke size or frame unless approved. Distinguish stylistic choices and technical settings.

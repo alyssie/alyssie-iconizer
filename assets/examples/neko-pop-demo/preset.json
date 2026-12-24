@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "id": "neko-pop-demo",
+  "name": "NekoPop demo",
+  "version": "1.0.0",
+  "status": "draft",
+  "generator_version": "2.0.0",
+  "brief": "Playful animal accents on soft pastel tiles.",
+  "grammar": "visual-grammar.md",
+  "assets": [
+    "references/home.svg",
+    "references/mail.svg",
+    "references/search.svg"
+  ],
+  "constraints": {
+    "viewBox": [
+      0,
+      0,
+      48,
+      48
+    ],
+    "palette": [
+      "#fce0dd",
+      "#985c68"
+    ],
+    "stroke_widths": [
+      2
+    ]
+  },
+  "visibility": "public-candidate",
+  "intended_sizes": [
+    24,
+    48
+  ],
+  "license": "No general license granted",
+  "provenance": "Original synthetic example; illustrative draft."
+}

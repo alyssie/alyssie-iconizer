@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "id": "facet-demo",
+  "name": "Facet demo",
+  "version": "1.0.0",
+  "status": "draft",
+  "generator_version": "2.0.0",
+  "brief": "Bold, angular two-color glyphs without frames.",
+  "grammar": "visual-grammar.md",
+  "assets": [
+    "references/home.svg",
+    "references/mail.svg",
+    "references/search.svg"
+  ],
+  "constraints": {
+    "viewBox": [
+      0,
+      0,
+      32,
+      32
+    ],
+    "palette": [
+      "#243b70",
+      "#f28a42"
+    ]
+  },
+  "visibility": "public-candidate",
+  "intended_sizes": [
+    24,
+    48
+  ],
+  "license": "No general license granted",
+  "provenance": "Original synthetic example; illustrative draft."
+}
