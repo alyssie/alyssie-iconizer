@@ -4,7 +4,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
 import dna
 from svg_tools import SIGNATURE,checks,normalize,ValidationError
-from iconizer import preview
+from iconizer import preview, context, find
 def svg(content):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><!-- {SIGNATURE} --><metadata>{SIGNATURE}</metadata>{content}</svg>'.encode()
 class SVGTests(unittest.TestCase):
@@ -75,6 +75,41 @@ class DNATests(unittest.TestCase):
         r=subprocess.run([sys.executable,str(ROOT/"scripts/iconizer.py"),"publish-plan",str(self.root)],capture_output=True,text=True,check=True)
         self.assertEqual(json.loads(r.stdout)["status"],"approval required; no network action")
         self.assertEqual((self.root/"preset.json").read_bytes(),before)
+    def test_context_compact_and_verified(self):
+        p=self.lock()
+        a=context(self.root)
+        self.assertEqual(a["version"],p["version"])
+        self.assertTrue(a["lock_verified"])
+        self.assertEqual(len(a["anchors"]),2)
+        self.assertNotIn("brief",a)
+        self.assertEqual(context(self.root,["references/search.svg"])["anchors"],["references/search.svg"])
+        with self.assertRaises(ValidationError):context(self.root,["references/absent.svg"])
+        f=self.root/"references/mail.svg";f.write_bytes(f.read_bytes()+b" ")
+        with self.assertRaises(ValidationError):context(self.root)
+    def test_find_batch_read_only(self):
+        self.lock()
+        (self.root/"icons").mkdir()
+        f=self.root/"icons"/"user-profile.svg"
+        f.write_bytes((self.root/"references/home.svg").read_bytes())
+        a=find(self.root,["User Profile","home","missing"])
+        self.assertEqual([x["kind"] for x in a["results"]],["output","locked reference","not found"])
+        self.assertEqual(a["results"][0]["path"],"icons/user-profile.svg")
+        self.assertFalse((self.root/"manifest.json").exists())
+        with self.assertRaises(ValidationError):find(self.root,["../home"])
+        f.write_text("<svg/>")
+        with self.assertRaises(ValidationError):find(self.root,["user-profile"])
+    def test_find_and_context_require_lock(self):
+        with self.assertRaises(ValidationError):find(self.root,["home"])
+        with self.assertRaises(ValidationError):context(self.root)
+    def test_manifest_summary(self):
+        self.lock()
+        (self.root/"icons").mkdir()
+        (self.root/"icons"/"home.svg").write_bytes((self.root/"references/home.svg").read_bytes())
+        r=subprocess.run([sys.executable,str(ROOT/"scripts/iconizer.py"),"manifest",str(self.root),"--summary"],capture_output=True,text=True,check=True)
+        result=json.loads(r.stdout)
+        self.assertEqual(result["icons"],1)
+        self.assertEqual(result["technical"],"passed")
+        self.assertEqual(len(json.loads((self.root/"manifest.json").read_text())["icons"]),1)
     def test_unsafe_asset(self):
         with self.assertRaises(ValidationError):dna.safe_file(self.root,"references/../../secret.svg")
 if __name__=="__main__":unittest.main()

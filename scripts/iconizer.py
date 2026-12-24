@@ -17,6 +17,46 @@ def init(path,id,name,brief):
     (p/"visual-grammar.md").write_text("# Visual grammar\n\nDraft: document the creative concept, linework, form, palette, background, motifs, fixed family rules, permitted variations, and visual references.\n",encoding="utf8")
     return profile
 
+def context(root,anchors=()):
+    """Validate the entire lock locally; return a small context-loading plan."""
+    p=dna.validate(root,True)
+    refs=[rel for rel in p["assets"] if rel.startswith("references/")]
+    if len(anchors)>4 or len(set(anchors))!=len(anchors):
+        raise ValidationError("Select up to four distinct reference paths")
+    if any(rel not in refs for rel in anchors):
+        raise ValidationError("Requested anchor is not a locked reference")
+    return {"id":p["id"],"name":p["name"],"version":p["version"],
+            "lock_verified":True,"grammar":p["grammar"],
+            "constraints":p["constraints"],"intended_sizes":p.get("intended_sizes",[]),
+            "anchors":list(anchors) or refs[:2],"reference_count":len(refs),
+            "tokens":"tokens.json" if "tokens.json" in p["assets"] else None,
+            "motifs":[rel for rel in p["assets"] if rel.startswith("motifs/")]}
+
+def find(root,names):
+    """Find exact normalized identifiers without loading a collection into the model."""
+    root=Path(root)
+    p=dna.validate(root,True)
+    icons=root/"icons"
+    if icons.exists() and (icons.is_symlink() or not icons.is_dir()):
+        raise ValidationError("Invalid icons directory")
+    results=[]
+    for query in names:
+        name="-".join(query.strip().lower().replace("_"," ").split())
+        if not dna.ID.fullmatch(name) or len(name)>128:
+            raise ValidationError("Use valid icon IDs or simple space-separated names")
+        rel="icons/"+name+".svg"
+        f=dna.safe_file(root,rel,False)
+        if f.is_file():
+            checks(read_svg(f),p)
+            results.append({"id":name,"path":rel,"kind":"output","technical":"passed","visual":"review required"})
+        else:
+            ref="references/"+name+".svg"
+            if ref in p["assets"]:
+                results.append({"id":name,"path":ref,"kind":"locked reference","technical":"passed"})
+            else:
+                results.append({"id":name,"path":None,"kind":"not found"})
+    return {"dna":p["id"],"version":p["version"],"results":results}
+
 def preview(root,out,sizes,backgrounds,raster):
     root=Path(root);p=dna.validate(root);files=[]
     files.extend(pth for pth in p["assets"] if pth.startswith("references/"))
@@ -54,7 +94,10 @@ def main(argv=None):
     c=sp.add_parser("init");c.add_argument("directory");c.add_argument("--id",required=True);c.add_argument("--name",required=True);c.add_argument("--brief",required=True)
     for key in ("verify","lock","manifest","publish-plan"):
         c=sp.add_parser(key);c.add_argument("directory")
+        if key=="manifest":c.add_argument("--summary",action="store_true",help="Return only icon count and manifest path.")
         if key=="lock":c.add_argument("--approve",action="store_true",help="Use only after the user approves the DNA.")
+    c=sp.add_parser("context");c.add_argument("directory");c.add_argument("--anchor",action="append",default=[],help="Locked reference path; repeat up to four times.")
+    c=sp.add_parser("find");c.add_argument("directory");c.add_argument("names",nargs="+",help="Exact icon IDs or quoted names.")
     c=sp.add_parser("revise");c.add_argument("directory");c.add_argument("destination");c.add_argument("--version",required=True);c.add_argument("--kind",required=True,choices=["patch","minor","major"])
     for key in ("validate-svg","optimize"):
         c=sp.add_parser(key);c.add_argument("svg");c.add_argument("--dna")
@@ -69,7 +112,11 @@ def main(argv=None):
         elif cmd=="verify":r=dna.validate(args.directory)
         elif cmd=="lock":r=dna.approve(args.directory,args.approve)
         elif cmd=="revise":r=dna.revision(args.directory,args.destination,args.version,args.kind)
-        elif cmd=="manifest":r=dna.build_manifest(args.directory)
+        elif cmd=="manifest":
+            m=dna.build_manifest(args.directory)
+            r={"manifest":str(Path(args.directory)/"manifest.json"),"dna":m["dna_id"],"version":m["dna_version"],"icons":len(m["icons"]),"technical":"passed","visual":"review required"} if args.summary else m
+        elif cmd=="context":r=context(args.directory,args.anchor)
+        elif cmd=="find":r=find(args.directory,args.names)
         elif cmd=="preview":r=preview(args.directory,args.destination,args.sizes,args.backgrounds,args.raster)
         elif cmd=="pack":r={"files":dna.pack(args.directory,args.destination),"publication":"not published"}
         elif cmd=="import":r=dna.unpack(args.archive,args.destination)
